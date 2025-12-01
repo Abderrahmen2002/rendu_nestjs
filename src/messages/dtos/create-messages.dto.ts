@@ -1,9 +1,10 @@
 import { IsString } from "class-validator";
 
 export class MessageDTO {
+    
     @IsString()
-    nom:string
+    content:string
     @IsString()
-    prenom:string
-
+    status:string
+    
 }

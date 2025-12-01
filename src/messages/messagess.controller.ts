@@ -1,9 +1,11 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Injectable, Param, Post } from '@nestjs/common';
 import { MessageDTO } from './dtos/create-messages.dto';
-
+import { In } from 'typeorm';
+import { MessagesService } from './message.service';
+@Injectable()
 @Controller('messages')
 export class MessagessController {
-    @Get()
+    /*@Get()
     listMessages() {}
 
     @Get(':id')
@@ -13,10 +15,16 @@ export class MessagessController {
         //yaffichi fil console taa el site
         return {id}
     }
+*/
 
+    constructor(private readonly messagesService:MessagesService){}
     @Post()
     createMessage(@Body() body:MessageDTO) {
-        console.log(body)
-        return {body}
+        
+        return this.messagesService.create(body.content, body.status);
+    }
+    @Get()      
+    getAllMessages(){   
+        return this.messagesService.findAll();          
     }
 }

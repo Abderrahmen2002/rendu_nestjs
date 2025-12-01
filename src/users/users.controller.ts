@@ -1,8 +1,26 @@
 import { Body, Controller, Delete, Get, Header, Headers, Param, Patch, Post, Query } from '@nestjs/common';
 import { CreateUserDto } from 'src/users/dtos/create-user.dto';
+import { UserService } from './user.service';
+import { ObjectId } from 'mongodb';
 
 @Controller('users')
 export class UsersController {
+    constructor(private readonly userService: UserService) { }
+    @Post("/add")
+    create(@Body() data){
+        return this.userService.create(data.email, data.password, data.active);           
+    }  
+
+    @Get("/all")
+    find(){
+        return this.userService.findAll();
+    }
+
+    @Get("/:id")
+    findOne(@Param('id') id: ObjectId){
+        return this.userService.findOnebyId(id);
+    }  
+/*
     private users = [
 { id: 1, username: 'Mohamed', email: 'mohamed@esprit.tn', status: 'active' },
 { id: 2, username: 'Sarra', email: 'sarra@esprit.tn', status: 'inactive' },
@@ -56,5 +74,6 @@ return null;
 @Get('active/:status')
 getActiveUsers(@Param('status') status: string){
 return this.users.filter(user => user.status === status);
-}
+}*/
+     
 }
